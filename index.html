@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="it">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Agenda Scuola</title>
+        <link rel="stylesheet" href="index.css">
+    </head>
+    <body>
+        <main>
+            <!-- login form -->
+            <form class="container auth-container" id="login-form">
+                <h1 class="text-center">Agenda</h1>
+                <h2 class="text-center">Accedi al tuo account</h2>
+
+                <label for="email">Email:</label>
+                <input type="email" class="form-input" id="email" name="email" required>
+                <br>
+                <label for="password">Password:</label>
+                <input type="password" class="form-input" id="password" name="password" required>
+                <br>
+                <button type="button" class="btn btn-primary" id="login-button">Accedi</button>
+                <button type="button" class="btn btn-secondary" id="show-register-button">Non hai ancora un account? Registrati</button>
+            </form>
+
+            <!-- registration form -->
+            <form class="container auth-container" id="registration-form" style="display: none;">
+                <h1 class="text-center">Agenda</h1>
+                <h2 class="text-center">Registrati</h2>
+
+                <label for="reg-name">Nome:</label>
+                <input type="text" class="form-input" id="reg-name" name="reg-name" required>
+                <br>
+                <label for="reg-surname">Cognome:</label>
+                <input type="text" class="form-input" id="reg-surname" name="reg-surname" required>
+                <br>
+                <label for="reg-email">Email:</label>
+                <input type="email" class="form-input" id="reg-email" name="reg-email" required>
+                <br>
+                <label for="reg-phone">Telefono:</label>
+                <input type="tel" class="form-input" id="reg-phone" name="reg-phone" required>
+                <br>
+                <label for="reg-password">Password:</label>
+                <input type="password" class="form-input" id="reg-password" name="reg-password" required>
+                <br>
+                <button type="button" class="btn btn-primary" id="register-button">Registrati</button>
+                <button type="button" class="btn btn-secondary" id="show-login-button">Hai già un account? Accedi</button>
+            </form>
+
+            <div class="container calendar-container" id="authenticated" style="display: none;">
+                <div>
+                    <div class="d-flex justify-space-between align-content-center">
+                        <h1>Calendario</h1>
+                        <div>
+                            <h2>Benvenuto! <span id="username"></span></h2>
+                            <div class="d-flex" style="gap: 15px">
+                                <button class="btn btn-primary" id="new-event-button">Nuovo Evento</button>
+                                <button class="btn" id="logout-button">Logout</button>
+                            </div>
+                            
+                        </div>
+                        
+                    </div>
+                    
+                    <div class="d-flex justify-space-between" style="margin-bottom: 10px;">
+                        <button class="btn btn-secondary" id="prev-month-button">&lt; Mese Precedente</button>
+                        <h2 id="calendar-current-month"></h2>
+                        <button class="btn btn-secondary" id="next-month-button">Mese Successivo &gt;</button>
+                    </div>
+
+                    <div class="calendar" id="calendar">
+                        <!-- Calendar will be here -->
+                    </div>
+
+                    <div class="modal" id="calendar-event-modal">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h2 class="m-none" id="event-modal-title">Nuovo Evento</h2>
+                                <span class="modal-close-btn" id="close-event-modal">&times;</span>
+                            </div>
+                            <div class="alert" id="event-modal-alert" style="display: none;">
+                            </div>
+                            <form id="event-form">
+                                <input type="hidden" id="event-id-input">
+                                <div class="form-group">
+                                    <label for="event-type-input">Tipologia:</label>
+                                    <select name="event-type" id="event-type-input" class="form-input">
+                                        <option value="appointment">Appuntamento</option>
+                                        <option value="reminder">Promemoria</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="event-description-input">Descrizione:</label>
+                                    <input type="text" class="form-input" id="event-description-input" name="event-description" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="event-date-start-input">Data/ora inizio:</label>
+                                    <input type="datetime-local" class="form-input" id="event-date-start-input" name="event-datestart" required>
+                                </div>
+
+                                <div id="event-modal-appointment" style="gap: 10px;">
+                                    <div class="form-group">
+                                        <label for="event-date-end-input">Data/ora fine:</label>
+                                        <input type="datetime-local" class="form-input" id="event-date-end-input" name="event-dateend" required>
+                                    </div>
+                                    
+                                    <div class="guest-section" id="guest-section">
+                                        <label class="m-none">Lista invitati:</label>
+                                        <div class="guest-input-row">
+                                            <input type="email" id="event-guest-email-input" class="form-input" placeholder="Email invitato" required>
+                                            <button type="button" id="event-add-guest-button" class="btn btn-secondary">Aggiungi</button>
+                                        </div>
+                                        <div class="guest-list" id="event-guests-list" aria-live="polite">
+                                        </div>
+                                        <input type="hidden" id="event-guests-serialized" name="event-guests-serialized" value="[]">
+                                    </div>
+
+                                </div>
+                                
+                                <div id="event-modal-reminder">
+                                    <div class="form-group">
+                                        <label for="event-recurrency-input">Ricorrenza:</label>
+                                        <select id="event-recurrency-input" class="form-input">
+                                            <option value="0">Nessuna</option>
+                                            <option value="7">Settimanale (ogni 7 giorni)</option>
+                                            <option value="30">Mensile (ogni 30 giorni)</option>
+                                            <option value="365">Annuale (ogni 365 giorni)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <button type="button" class="btn btn-primary" id="save-event-button">Salva Evento</button>
+                                <button type="button" class="btn btn-secondary" id="delete-event-button">Elimina Evento</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <script src="js/app.js"></script>
+    </body>
+</html>
